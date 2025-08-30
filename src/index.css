@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    font-family: 'Inter', sans-serif;
+    --color-primary: 79, 70, 229; /* indigo-600 */
+    --color-secondary: 139, 92, 246; /* violet-500 */
+    /* Light theme as default */
+    --color-bg-primary: 255, 255, 255;
+    --color-bg-secondary: 249, 250, 251;
+    --color-text-primary: 17, 24, 39;
+    --color-text-secondary: 75, 85, 99;
+    --color-border: 229, 231, 235;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Default heading colors using theme variables for clarity */
+  h1, h2, h3 {
+    color: rgb(var(--color-text-primary));
+    line-height: 1.1;
+  }
+  h1 { font-weight: 800; }
+  h2 { font-weight: 700; }
+  h3 { font-weight: 700; }
+
+  /* Dark theme */
+  .dark {
+    --color-bg-primary: 17, 24, 39; /* gray-900 */
+    --color-bg-secondary: 31, 41, 55; /* gray-800 */
+    --color-text-primary: 243, 244, 246; /* gray-100 */
+    --color-text-secondary: 209, 213, 219; /* gray-300 */
+    --color-border: 55, 65, 81; /* gray-700 */
+  }
+
+  /* Apply theme to the root element */
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: rgb(255, 255, 255);
+    color: rgb(17, 24, 39);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: rgb(17, 24, 39);
+    color: rgb(243, 244, 246);
+  }
+
+  /* Gradient background for both themes */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    opacity: 0.15;
+    background: linear-gradient(
+      -45deg, 
+      rgba(var(--color-primary), 0.1), 
+      rgba(var(--color-secondary), 0.1), 
+      rgba(var(--color-primary), 0.05), 
+      rgba(var(--color-secondary), 0.1)
+    );
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+  }
+
+  /* Subtle spotlight effect following mouse */
+  .pointer-events-none {
+    pointer-events: none;
+  }
+
+  ::selection {
+    @apply bg-teal-500/50 text-slate-100;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-200 dark:bg-slate-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-400 dark:bg-slate-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500 dark:bg-slate-500;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+}
+
+@layer components {
+  .section-title {
+    @apply text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-slate-100 mb-8 md:mb-12 flex items-center drop-shadow-sm;
+  }
+
+  .skill-card {
+    @apply bg-slate-800/90 backdrop-blur-sm text-slate-300 text-sm font-medium px-4 py-3 rounded-lg flex items-center gap-2
+           border border-slate-700 hover:border-teal-500 hover:text-teal-300 hover:bg-slate-700/75
+           transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-teal-500/20;
+  }
+
+  .skill-card svg {
+    @apply w-5 h-5 flex-shrink-0 text-teal-400;
+  }
+
+  .javascript .skill-card svg { @apply text-yellow-400; }
+  .python .skill-card svg { @apply text-blue-400; }
+  .react .skill-card svg { @apply text-cyan-400; }
+  .nodejs .skill-card svg { @apply text-green-400; }
+  .java .skill-card svg { @apply text-orange-500; }
+  .html .skill-card svg { @apply text-orange-400; }
+  .css .skill-card svg { @apply text-blue-500; }
+  .database .skill-card svg { @apply text-purple-400; }
+  .git .skill-card svg { @apply text-red-500; }
+  .docker .skill-card svg { @apply text-blue-400; }
+
+  .project-card {
+    @apply bg-slate-800 rounded-lg p-6 shadow-lg shadow-black/40 hover:shadow-teal-500/50 transition-shadow duration-400;
+  }
+
+  .achievement-card {
+    @apply flex items-start gap-4 p-4 rounded-lg bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800 transition-colors;
+  }
+
+  .achievement-card svg {
+    @apply text-teal-400 mt-1 w-5 h-5 flex-shrink-0;
+  }
+
+  .container {
+    max-width: 1024px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+  }
+
+  /* ✅ NEW: White background behind text only */
+  .text-white-bg {
+    @apply text-slate-900 bg-white inline-block px-2 py-1 rounded;
+  }
+}
+
+@layer utilities {
+  section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  section.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Element-level reveal utilities */
+  .reveal-up, .reveal-left, .reveal-right {
+    opacity: 0;
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    will-change: transform, opacity;
+  }
+  .reveal-up { transform: translateY(16px); }
+  .reveal-left { transform: translateX(-24px); }
+  .reveal-right { transform: translateX(24px); }
+
+  section.in-view .reveal-up,
+  section.in-view .reveal-left,
+  section.in-view .reveal-right {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  /* Scroll progress bar (top) */
+  #scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    z-index: 50;
+    pointer-events: none;
+    background: transparent;
+  }
+  #scroll-progress::after {
+    content: '';
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #14b8a6, #6366f1);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--scroll, 0));
+    transition: transform 0.1s linear;
+  }
+}
+
+@keyframes fillBar {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
